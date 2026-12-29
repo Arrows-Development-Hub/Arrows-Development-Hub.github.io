@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arrow's Development Hub</title>
+  <meta name="description" content="Practical open-source AI tools, MCP bridges, and coding games by Shayak Sadhukhan (Arrow's Development Hub)." />
+  <link rel="icon" href="favicon.ico" />
+  <style>
+    :root {
+      --bg: #050506;
+      --surface: #0c0c0e;
+      --line: #1e1e22;
+      --line-hover: #383840;
+      --text: #ededf0;
+      --muted: #8b8b94;
+      --dim: #5e5e66;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 40px);
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand img {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .hub-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 1px solid var(--line-hover);
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .about-brand {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .proj-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 650;
+      max-width: 820px;
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 16.5px;
+      max-width: 720px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--line-hover);
+      background: #141418;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #050506;
+      border-color: var(--text);
+    }
+
+    .btn-primary:hover {
+      background: #d8d8de;
+      border-color: #d8d8de;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+      margin-bottom: 24px;
+    }
+
+    /* Projects list */
+    .project {
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px 28px;
+      align-items: start;
+    }
+
+    .project:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .project:last-of-type {
+      padding-bottom: 0;
+    }
+
+    .project > div {
+      min-width: 0;
+    }
+
+    .project-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .project-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .project-title:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1px 6px;
+    }
+
+    .project-desc {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 740px;
+    }
+
+    .project-meta {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--dim);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .project-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 156px;
+    }
+
+    .cmd {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #c8c8d0;
+      overflow-x: auto;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .copy-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 2px 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+      border-color: var(--line-hover);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .about-grid h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .about-grid p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .about-note {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .about-note strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 0 48px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--dim);
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--text);
+    }
+
+    .foot-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .hero { padding: 48px 0 40px; }
+      section { padding: 40px 0; }
+      .project { grid-template-columns: 1fr; }
+      .project-links { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">
+        <img src="logo.png" alt="Arrow's Development Hub" />
+        <span>Arrow's Development Hub</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/Arrows-Development-Hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Open-source tools · India</div>
+      <h1>Small, practical tools built for local workflows.</h1>
+      <p class="lead">
+        Arrow's Development Hub publishes free, open-source MCP bridges, local AI utilities, and coding games — created by Shayak Sadhukhan with the help of AI coding tools.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/Arrows-Development-Hub/arrow-ai-studio/releases/latest" target="_blank" rel="noopener noreferrer">Download Arrow AI Studio</a>
+        <a class="btn" href="https://github.com/Arrows-Development-Hub" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </div>
+    </div>
+
+    <section id="projects">
+      <div class="section-label">Projects</div>
+
+      <article class="project">
+        <div>
+          <div class="project-head">
+            <img class="proj-icon" src="arrow-ai-studio-icon.png" alt="" />
+            <a class="project-title" href="https://github.com/Arrows-Development-Hub/arrow-ai-studio" target="_blank" rel="noopener noreferrer">Arrow AI Studio</a>
+            <span class="tag" id="studioVer">latest</span>
+            <span class="tag">MIT</span>
+          </div>
+          <p class="project-desc">
+            Local-first desktop tool with a scoped PC ↔ Gemini/Claude/ChatGPT Web MCP Bridge (OAuth 2.1 + 6-digit PIN), a Multi-Model Open Board, and 1:1 SSE streaming chat stored in SQLite.
+          </p>
+          <div class="project-meta">
+            <span>Windows (.exe / Setup)</span>
+            <span>Linux (.deb)</span>
+            <span>macOS</span>
+            <span id="studioStars"></span>
+          </div>
+        </div>
+        <div class="project-links">
+          <a class="btn btn-primary" href="https://github.com/Arrows-Development-Hub/arrow-ai-studio/releases/latest/download/ArrowAIStudio-Setup.exe">Windows Setup</a>
+          <a class="btn" href="https://github.com/Arrows-Development-Hub/arrow-ai-studio/releases/latest/download/arrow-ai-studio-linux.deb">Linux .deb</a>
+          <a class="btn" href="https://github.com/Arrows-Development-Hub/arrow-ai-studio" target="_blank" rel="noopener noreferrer">Source Code</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <div class="project-head">
+            <a class="project-title" href="https://github.com/Arrows-Development-Hub/termux-mcp" target="_blank" rel="noopener noreferrer">termux-mcp</a>
+            <span class="tag">zero-deps</span>
+            <span class="tag">MIT</span>
+          </div>
+          <p class="project-desc">
+            Pure-Python stdlib MCP server and OAuth 2.1 bridge for Android Termux. Connects Gemini Web, Claude Web, or ChatGPT to a single Safe Folder on your phone via automated Alpine + static ngrok.
+          </p>
+          <div class="cmd">
+            <code id="termuxCmd">git clone https://github.com/Arrows-Development-Hub/termux-mcp.git && cd termux-mcp && python setup.py</code>
+            <button class="copy-btn" type="button" onclick="copyCmd('termuxCmd', this)">Copy</button>
+          </div>
+        </div>
+        <div class="project-links">
+          <button class="btn btn-primary" type="button" onclick="copyCmd('termuxCmd', this)">Copy Setup</button>
+          <a class="btn" href="https://github.com/Arrows-Development-Hub/termux-mcp" target="_blank" rel="noopener noreferrer">Source Code</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <div class="project-head">
+            <a class="project-title" href="https://github.com/Arrows-Development-Hub/Stickman-Battle" target="_blank" rel="noopener noreferrer">Stickman-Battle</a>
+            <span class="tag">game</span>
+            <span class="tag">MIT</span>
+          </div>
+          <p class="project-desc">
+            A real-time 1v1 multiplayer combat game where players write Python code to control their fighter and battle against each other.
+          </p>
+          <div class="project-meta">
+            <span>JavaScript</span>
+            <span>Python</span>
+            <span id="stickmanStars"></span>
+          </div>
+        </div>
+        <div class="project-links">
+          <a class="btn" href="https://github.com/Arrows-Development-Hub/Stickman-Battle" target="_blank" rel="noopener noreferrer">View Repo</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="about">
+      <div class="section-label">About</div>
+      <div class="about-grid">
+        <div class="about-brand">
+          <img class="hub-logo" src="hub-logo.png" alt="Arrow's Development Hub" />
+          <div>
+            <h2>Arrow's Development Hub</h2>
+            <p>
+              An independent open-source hub focused on straightforward tools — local AI bridges, terminal utilities, and experimental coding games. Everything here is MIT-licensed and kept as simple as possible.
+            </p>
+          </div>
+        </div>
+        <div>
+          <h2>About Shayak</h2>
+          <p>
+            Maintained by Shayak Sadhukhan (<a href="https://github.com/SHAYAK-ARROW" target="_blank" rel="noopener noreferrer">SHAYAK-ARROW</a>), a student and developer from India learning by building real projects across Python, C, JavaScript, and Android Termux.
+          </p>
+        </div>
+      </div>
+      <p class="about-note">
+        <strong>AI-assisted development:</strong> These projects are planned, tested, and directed by Shayak with hands-on help from AI coding assistants for writing, debugging, and packaging. Releases are unsigned hobby/open-source builds — always inspect the source code before running tools that access local files or commands.
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>© 2026 Arrow's Development Hub · MIT License</div>
+    <div class="foot-links">
+      <a href="https://github.com/Arrows-Development-Hub" target="_blank" rel="noopener noreferrer">Organization</a>
+      <a href="https://github.com/SHAYAK-ARROW" target="_blank" rel="noopener noreferrer">SHAYAK-ARROW</a>
+      <a href="https://github.com/Arrows-Development-Hub/arrow-ai-studio/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+    </div>
+  </footer>
+
+  <script>
+    function copyCmd(id, btn) {
+      const el = document.getElementById(id);
+      if (!el || !navigator.clipboard) return;
+      navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      }).catch(() => {});
+    }
+
+    fetch("https://api.github.com/repos/Arrows-Development-Hub/arrow-ai-studio/releases/latest")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && d.tag_name) {
+          const el = document.getElementById("studioVer");
+          if (el) el.textContent = d.tag_name;
+        }
+      }).catch(() => {});
+
+    function loadStars(repo, elId) {
+      fetch(`https://api.github.com/repos/Arrows-Development-Hub/${repo}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d && typeof d.stargazers_count === "number" && d.stargazers_count > 0) {
+            const el = document.getElementById(elId);
+            if (el) el.textContent = `★ ${d.stargazers_count}`;
+          }
+        }).catch(() => {});
+    }
+    loadStars("arrow-ai-studio", "studioStars");
+    loadStars("Stickman-Battle", "stickmanStars");
+  </script>
+</body>
+</html>
