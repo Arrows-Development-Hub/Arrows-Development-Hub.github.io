@@ -1,0 +1,22 @@
+# Arrow's Development Hub
+
+> Independent open-source hub publishing practical local-first AI tools, MCP bridges, and coding games — maintained by Shayak Sadhukhan (`SHAYAK-ARROW`) with AI-assisted development.
+
+## Website & Organization
+- Website: https://arrows-development-hub.github.io/
+- GitHub Organization: https://github.com/Arrows-Development-Hub
+- Maintainer: https://github.com/SHAYAK-ARROW
+
+## Flagship Projects
+- **Arrow AI Studio** (`MIT`): Local-first desktop tool with a scoped PC <-> Gemini/Claude/ChatGPT Web MCP Bridge (OAuth 2.1 + 6-digit PIN), Multi-Model Open Board, and 1:1 SSE streaming chat stored in SQLite. Pre-built binaries available for Windows (`ArrowAIStudio-Setup.exe`, portable `.exe`), Linux (`.deb`, standalone), and macOS.
+  - Repo: https://github.com/Arrows-Development-Hub/arrow-ai-studio
+  - Releases: https://github.com/Arrows-Development-Hub/arrow-ai-studio/releases/latest
+- **termux-mcp** (`MIT`): Zero-dependency pure-Python stdlib MCP server and OAuth 2.1 bridge for Android Termux. Connects Gemini Web, Claude Web, or ChatGPT to a single Safe Folder on your phone via automated Alpine + static ngrok.
+  - Repo: https://github.com/Arrows-Development-Hub/termux-mcp
+  - Quick start: `git clone https://github.com/Arrows-Development-Hub/termux-mcp.git && cd termux-mcp && python setup.py`
+- **Stickman-Battle** (`MIT`): Real-time 1v1 multiplayer combat game where players write Python code to control their fighter.
+  - Repo: https://github.com/Arrows-Development-Hub/Stickman-Battle
+
+## Notes
+- All releases are unsigned open-source/hobby builds. Always inspect source code before running tools that access local files or execute commands.
+- Projects are planned, tested, and directed by Shayak Sadhukhan with hands-on help from AI coding tools.
